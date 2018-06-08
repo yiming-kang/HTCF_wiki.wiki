@@ -19,7 +19,7 @@ Now you in the HTCF login shell. **Do NOT execute any heavy computation in the l
 srun --mem=8G --cpus-per-task=1 -J interactive -p interactive --pty /bin/bash -l
 ```
 
-2. **SBATCH job**: Submit a [SBATCH job](https://slurm.schedmd.com/sbatch.html) to the SLURM system. The SBATCH will be running in the background. It is specially useful when your program needs distributed computing or runs overnight. Here's an example of how you write a job script `sbatch_example.sbatch`. 
+2. **SBATCH job**: Submit a SBATCH job to the (SLURM system)[https://htcf.wustl.edu/docs/queue/]. The SBATCH will be running in the background. It is specially useful when your program needs distributed computing or runs overnight. Here's an example of how you write a job script `sbatch_example.sbatch`. 
 ```
 #!/bin/bash
 #SBATCH --mem=1G
@@ -39,6 +39,7 @@ After submission, check your the job progress.
 ```
 squeue -u <your_account_ID>
 ```
+For more sophisticated parallelization, check out the instruction on how to run (job array)[https://htcf.wustl.edu/docs/runningjobs/].
 
 ## File system
 There are **3 spaces** in the HTCF cluster: 
