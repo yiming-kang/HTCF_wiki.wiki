@@ -42,15 +42,22 @@ squeue -u <your_account_ID>
 
 ## File system
 There are **3 spaces** in the HTCF cluster: 
-1. Your home directory `$HOME` or `/home/<your_wustl_id>/`: This would be the place to install local libraries and packages, e.g. R Bioconductor packages, and Python modules.
-2. Scratch space `/scratch/mblab/<your_wustl_id>/`: To create your directory, if not exists, do the following to create one for yourself! Your scratch directory will be your daily working space. You have 2TB of storage quota to dump all your project code and data. 
+1. **Home directory** `$HOME` or `/home/<your_wustl_id>`: This would be the place to install local libraries and packages, e.g. R Bioconductor and Python packages.
+2. **Scratch space** `/scratch/mblab/<your_wustl_id>`: To create your directory, if not exists, do the following to create one for yourself! Your scratch directory will be your daily working space. You have 2TB storage capacity to dump all your project code and data. 
 ```
-mkdir -p /scratch/mblab/<your_wustl_id>/
+mkdir -p /scratch/mblab/<your_wustl_id>
 ```
-3. Long term storage `/lts/mblab/Crypto/`: This is the data backup for all Brent lab users. Also create your own directory if not exists. 
+Check your scratch quota:
+```
+beegfs-ctl --getquota --uid <your_account_id>
+```
+3. **Long term storage** `/lts/mblab/Crypto`: This is the data backup for all Brent lab users. Also create your own directory if not exists. Back up frequently with `rsync`:
+```
+rsync -aHv --progress <source_directory> <target_directory>
+```
 
 #### Notes on the file system:
-1. Use **scratch** as your primary storage instead of home directory.
+1. Use **scratch** as your primary storage instead of home directory. 
 2. Scratch space has a **clean-up policy**. Make sure to read the [cleaning policy](https://htcf.wustl.edu/docs/policies/#scratch-data-cleaning). Frequently back up your data to the long term storage, or use `touch` command to update date of your files (so that they don't get purged).
 
 ## Package management
